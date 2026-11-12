@@ -74,6 +74,7 @@ expect 200 "$browser" 'id=start' 'name="robots" content="index,follow"'
 expect 200 "$browser" 'id=start&do=login' '^X-Robots-Tag: noindex,nofollow'
 expect 200 "$browser" 'id=hidden:page' 'name="robots" content="noindex,nofollow"'
 expect 404 "$browser" 'id=private:secret' 'id="dw__login"'
+expect 404 "$browser" 'id=private:secret' '!Private secret'  # no first heading (useheading)
 expect 404 "$browser" 'id=private:' 'id="dw__login"' -L
 expect 200 "$browser" 'id=start&do=login' 'id="dw__login"'
 
@@ -91,7 +92,7 @@ expect 200 "$browser" 'id=private:secret' 'Private secret' -u admin:admin
 rm -f "$protected"
 
 echo "== users who may read"
-expect 200 "$browser" 'id=private:secret' 'Private secret' -u admin:admin
+expect 200 "$browser" 'id=private:secret' '<title>Private secret \[' -u admin:admin
 
 [ "$failed" = 0 ] && echo "all checks passed"
 exit "$failed"

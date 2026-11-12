@@ -52,7 +52,29 @@ class action_plugin_robot404 extends ActionPlugin
         } elseif ($act === 'denied' && $this->isAclPage()) {
             http_status(404);
             if ($this->getConf('aclresponse') === 'plain') exit;
+            $this->hidePageTitle();
         }
+    }
+
+    /**
+     * Keep the title (first heading) of the current page out of the rest of the request
+     *
+     * With useheading, DokuWiki names a page by its title in the <title> and in links such as the
+     * "You are here" trail, without checking that the visitor may read the page. They look it up in
+     * the metadata DokuWiki keeps in memory for the current page, which pageinfo() has loaded (and
+     * rendered when outdated, so it is not rendered again) for everyone; take the title out of that
+     * copy. The metadata on disk is not touched.
+     *
+     * @return void
+     */
+    protected function hidePageTitle(): void
+    {
+        global $ID, $INFO, $cache_metadata;
+
+        $meta = p_read_metadata($ID, true);
+        unset($meta['current']['title']);
+        $cache_metadata[$ID] = $meta;
+        unset($INFO['meta']['title']);
     }
 
     /**

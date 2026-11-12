@@ -17,6 +17,8 @@ $conf['useacl'] = 1;
 $conf['superuser'] = '@admin';
 $conf['hidepages'] = '^:hidden:';
 $conf['indexdelay'] = 0;
+// pages are named by their first heading, e.g. in the <title>
+$conf['useheading'] = 1;
 EOC
 
 # password is "admin"; this wiki is a throwaway dev container on loopback

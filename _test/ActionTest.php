@@ -243,6 +243,39 @@ class ActionTest extends DokuWikiTest
     }
 
     /**
+     * @return array[] [aclresponse]
+     */
+    public static function provideHtmlAclResponses(): array
+    {
+        return [
+            'denied' => ['denied'],
+            'notfound' => ['notfound'],
+        ];
+    }
+
+    /**
+     * With useheading, DokuWiki names a page by its first heading in the <title>
+     *
+     * @dataProvider provideHtmlAclResponses
+     */
+    public function testUnreadablePageHeadingIsNotShown(string $aclresponse): void
+    {
+        global $conf;
+        $conf['useheading'] = 1;
+        $config = ['aclresponse' => $aclresponse];
+        $wikiTitle = ' [' . strip_tags($conf['title']) . ']';
+
+        saveWikiText('wiki:titled', '====== Public heading ======', 'test');
+        $readable = $this->request('id=wiki:titled', self::BROWSER, $config);
+        $this->assertSame('Public heading' . $wikiTitle, $readable->queryHTML('title')->text());
+
+        saveWikiText('private:existing', '====== Top secret heading ======', 'test');
+        $response = $this->request('id=private:existing', self::BROWSER, $config);
+        $this->assertSame('private:existing' . $wikiTitle, $response->queryHTML('title')->text());
+        $this->assertStringNotContainsString('Top secret', $response->getContent());
+    }
+
+    /**
      * @requires function xdebug_get_headers
      */
     public function testUnreadablePageIs404WithNotfound(): void

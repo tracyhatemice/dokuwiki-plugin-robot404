@@ -20,6 +20,9 @@ picks how:
   tell a protected page from a missing one. Turn on DokuWiki's `send404` so real missing pages get a 404, too.
 * `plain`: the same bare 404 as robots (logging in then works through `?do=login`).
 
+With `denied` and `notfound`, the page's first heading is kept out of the page's `<title>`, where DokuWiki's
+`useheading` would otherwise name the page by it. Links to the page from elsewhere in the wiki can still show it.
+
 Pages that a robot would be refused also get `noindex,nofollow` (robots meta tag and `X-Robots-Tag` header)
 for every visitor, in case a crawler is not recognized.
 
