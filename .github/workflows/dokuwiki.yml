@@ -9,7 +9,9 @@ on:
 # token is read-only, and GitHub refuses to start the run when a called workflow (the
 # autofix job wants contents and pull-requests write) asks for more than the caller
 # grants. Each job still only gets what its own workflow declares.
-permissions: write-all
+permissions:
+  contents: write
+  pull-requests: write
 
 jobs:
   all:
